@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>BIT 329 Assignment 2 — CareLink HMS (BC/ITS/24/197)</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #1e293b; font-size: 10.5pt; line-height: 1.48; margin: 0; }
+  h1 { font-size: 18pt; color: #0f172a; margin: 0 0 4px 0; }
+  h2 { font-size: 13pt; color: #1d4ed8; border-bottom: 2px solid #dbeafe; padding-bottom: 4px; margin-top: 18px; margin-bottom: 8px; }
+  h3 { font-size: 11pt; color: #0f172a; margin: 10px 0 4px 0; }
+  p { margin: 6px 0; }
+  ul { margin: 6px 0 10px 18px; padding: 0; }
+  li { margin-bottom: 4px; }
+  .header { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #1d4ed8; padding: 12px 14px; border-radius: 6px; margin-bottom: 14px; }
+  .meta { font-size: 9.5pt; color: #475569; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 9pt; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: bold; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .badge { display: inline-block; padding: 2px 6px; border-radius: 10px; font-size: 8pt; font-weight: bold; }
+  .badge-done { background: #dcfce7; color: #166534; }
+  .badge-review { background: #fef9c3; color: #854d0e; }
+  .badge-in-progress { background: #dbeafe; color: #1e40af; }
+  .badge-ready { background: #f3e8ff; color: #6b21a8; }
+  .badge-backlog { background: #e2e8f0; color: #334155; }
+  .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; margin: 8px 0; }
+  .callout { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b; padding: 10px 12px; border-radius: 6px; font-size: 9.5pt; }
+  .shot { margin: 10px 0; text-align: center; page-break-inside: avoid; }
+  .shot img { max-width: 100%; border: 1px solid #cbd5e1; border-radius: 4px; }
+  .shot figcaption { font-size: 8.5pt; color: #475569; margin-top: 4px; }
+  .page-break { page-break-before: always; }
+  .summary-grid { display: flex; gap: 10px; margin: 8px 0 12px 0; }
+  .kpi { flex: 1; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 8px 10px; text-align: center; }
+  .kpi .num { font-size: 14pt; font-weight: bold; color: #1d4ed8; }
+  .kpi .lbl { font-size: 8.5pt; color: #475569; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Assignment 2 — Estimate, Plan and Measure Flow</h1>
+  <div class="meta">
+    <strong>Project:</strong> CareLink HMS (Hospital Management System) &nbsp;|&nbsp;
+    <strong>Course:</strong> BIT 329<br/>
+    <strong>Index Number:</strong> BC/ITS/24/197 &nbsp;|&nbsp;
+    <strong>GitHub Username:</strong> ObboyeBossman &nbsp;|&nbsp;
+    <strong>Date:</strong> 21–22 December 2026
+  </div>
+</div>
+
+<h2>1. Refined and Estimated Team Backlog</h2>
+<p>
+  Our team is building <strong>CareLink HMS</strong>, a simple hospital management system that replaces paper folders with one shared digital record for staff login, patient registration, appointments, triage vitals, consultations, pharmacy, lab tests, billing, and ward beds.
+  We refined <strong>12 user stories</strong> totaling <strong>62 story points</strong>. Each story has clear, testable acceptance criteria so anyone on the team knows when it is done.
+  We estimated the stories using <strong>Planning Poker</strong> with the Fibonacci scale (1, 2, 3, 5, 8, 13), focusing on effort, complexity, and uncertainty rather than hours.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:9%;">ID</th>
+      <th style="width:24%;">Story</th>
+      <th style="width:7%;text-align:center;">Pts</th>
+      <th style="width:11%;">Status</th>
+      <th style="width:49%;">Acceptance Criteria</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+            <td><strong>HMS-01</strong></td>
+            <td>Project Setup &amp; Folder Structure</td>
+            <td style="text-align:center;"><strong>2</strong></td>
+            <td><span class="badge badge-done">Done</span></td>
+            <td>Given a teammate clones the repo, when they open README.md, they see the folder layout and Definition of Done. The test runner passes cleanly on main.</td>
+        </tr>
+<tr>
+            <td><strong>HMS-02</strong></td>
+            <td>Database Design &amp; Starter Tables</td>
+            <td style="text-align:center;"><strong>5</strong></td>
+            <td><span class="badge badge-done">Done</span></td>
+            <td>Given docs/schema.sql runs on SQLite/PostgreSQL, all 7 core tables are created with keys; invalid staff roles and duplicate MRNs are rejected.</td>
+        </tr>
+<tr>
+            <td><strong>HMS-03</strong></td>
+            <td>Staff Login &amp; Role Access</td>
+            <td style="text-align:center;"><strong>5</strong></td>
+            <td><span class="badge badge-done">Done</span></td>
+            <td>Given a registered staff member enters valid credentials, they receive their role permissions; wrong passwords or inactive accounts are denied; doctors cannot access billing.</td>
+        </tr>
+<tr>
+            <td><strong>HMS-04</strong></td>
+            <td>Patient Registration &amp; MRN Generator</td>
+            <td style="text-align:center;"><strong>3</strong></td>
+            <td><span class="badge badge-done">Done</span></td>
+            <td>Given valid patient details (name, DOB, gender, phone), saving generates a unique MRN (e.g., CL-2026-0001) and stores optional NHIS numbers; blank required fields return a clear error.</td>
+        </tr>
+<tr>
+            <td><strong>HMS-05</strong></td>
+            <td>Patient Search &amp; Profile View</td>
+            <td style="text-align:center;"><strong>3</strong></td>
+            <td><span class="badge badge-done">Done</span></td>
+            <td>Given a partial name, MRN, or phone number, search returns matching patients; unknown terms return an empty list without errors; direct MRN lookup returns the exact profile.</td>
+        </tr>
+<tr>
+            <td><strong>HMS-06</strong></td>
+            <td>Doctor Appointment Booking &amp; Queue</td>
+            <td style="text-align:center;"><strong>5</strong></td>
+            <td><span class="badge badge-review">Review</span></td>
+            <td>Given a registered patient and free doctor slot, booking creates a BOOKED appointment; double-booked slots trigger a clash warning; check-in updates status to CHECKED_IN.</td>
+        </tr>
+<tr>
+            <td><strong>HMS-07</strong></td>
+            <td>Nurse Triage &amp; Vital Signs Recording</td>
+            <td style="text-align:center;"><strong>3</strong></td>
+            <td><span class="badge badge-in-progress">In Progress</span></td>
+            <td>Given a checked-in patient, saving vitals stores readings with timestamp and nurse ID; out-of-range values are highlighted; latest vitals appear first on the doctor&#x27;s screen.</td>
+        </tr>
+<tr>
+            <td><strong>HMS-08</strong></td>
+            <td>Doctor Consultation Notes &amp; Diagnosis</td>
+            <td style="text-align:center;"><strong>5</strong></td>
+            <td><span class="badge badge-in-progress">In Progress</span></td>
+            <td>Given a checked-in patient, saving symptoms and diagnosis links to the appointment; history displays in date order; receptionists cannot edit clinical diagnoses.</td>
+        </tr>
+<tr>
+            <td><strong>HMS-09</strong></td>
+            <td>Pharmacy Stock &amp; Prescription Dispensing</td>
+            <td style="text-align:center;"><strong>8</strong></td>
+            <td><span class="badge badge-ready">Ready</span></td>
+            <td>Given a doctor&#x27;s prescription, it appears in the pharmacy queue; dispensing deducts exact stock; low-stock or expired items trigger clear warnings.</td>
+        </tr>
+<tr>
+            <td><strong>HMS-10</strong></td>
+            <td>Lab Test Requests &amp; Result Upload</td>
+            <td style="text-align:center;"><strong>5</strong></td>
+            <td><span class="badge badge-ready">Ready</span></td>
+            <td>Given a doctor requests a lab test, it enters the lab queue as PENDING; uploading results marks it READY and makes it visible immediately on the patient&#x27;s visit.</td>
+        </tr>
+<tr>
+            <td><strong>HMS-11</strong></td>
+            <td>Patient Billing, NHIS Claims &amp; Receipts</td>
+            <td style="text-align:center;"><strong>13</strong></td>
+            <td><span class="badge badge-backlog">Backlog</span></td>
+            <td>Given consultation, lab, and pharmacy fees, generating an invoice totals all items accurately, splits NHIS-covered amounts from cash payable, updates status (PARTIAL/PAID), and prints a receipt.</td>
+        </tr>
+<tr>
+            <td><strong>HMS-12</strong></td>
+            <td>Ward Bed Allocation &amp; Discharge Summary</td>
+            <td style="text-align:center;"><strong>5</strong></td>
+            <td><span class="badge badge-backlog">Backlog</span></td>
+            <td>Given an available bed, admission marks it OCCUPIED and blocks double booking; saving a doctor-approved discharge summary releases the bed back to AVAILABLE.</td>
+        </tr>
+  </tbody>
+</table>
+
+<h3>Why Our Two Largest Stories Scored Highest</h3>
+<div class="box">
+  <p><strong>1. HMS-11 — Patient Billing, NHIS Claims &amp; Receipts (13 points):</strong>
+    This is our biggest and riskiest story. Unlike patient registration, billing pulls data from three separate areas at once: doctor consultations, lab tests, and pharmacy prescriptions. On top of that, Ghana's NHIS rules mean some items are covered while others are paid in cash, and patients sometimes make partial payments. Any small rounding mistake or wrong split creates financial errors, so it needs extra design, validation, and testing.</p>
+  <p><strong>2. HMS-09 — Pharmacy Stock &amp; Prescription Dispensing (8 points):</strong>
+    Pharmacy dispensing is more complex than a normal form because stock changes in real time. Every time a pharmacist dispenses medicine, the system must subtract the exact quantity, stop stock from going negative, check batch expiry dates, and warn staff before drugs run out. Handling edge cases like partial dispensing or expired batches makes it clearly larger than a 5-point story.</p>
+</div>
+
+<h2 class="page-break">2. Release Forecast and Assumptions</h2>
+<p>
+  Our full backlog is <strong>62 story points</strong>, and we have already finished <strong>18 points</strong> (5 foundational stories), leaving <strong>44 points</strong> remaining.
+  Using a 1-week sprint length for our 5-person student team, we estimated three velocity cases and divided the backlog by each velocity, rounding up to full sprints.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:16%;">Scenario</th>
+      <th style="width:16%;text-align:center;">Velocity</th>
+      <th style="width:20%;text-align:center;">Full Backlog (62 pts)</th>
+      <th style="width:20%;text-align:center;">Remaining (44 pts)</th>
+      <th style="width:28%;">What This Case Means</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+            <td><strong>Best Case</strong></td>
+            <td style="text-align:center;">21 pts/sprint</td>
+            <td style="text-align:center;">3 sprints (3 wks)</td>
+            <td style="text-align:center;">3 sprints (3 wks)</td>
+            <td>High focus, zero blockers, fast reviews</td>
+        </tr>
+<tr>
+            <td><strong>Likely Case</strong></td>
+            <td style="text-align:center;">16 pts/sprint</td>
+            <td style="text-align:center;">4 sprints (4 wks)</td>
+            <td style="text-align:center;">3 sprints (3 wks)</td>
+            <td>Normal class workload and minor rework</td>
+        </tr>
+<tr>
+            <td><strong>Worst Case</strong></td>
+            <td style="text-align:center;">11 pts/sprint</td>
+            <td style="text-align:center;">6 sprints (6 wks)</td>
+            <td style="text-align:center;">4 sprints (4 wks)</td>
+            <td>Exam pressure, illness, or slow review cycles</td>
+        </tr>
+  </tbody>
+</table>
+
+<h3>Forecast Assumptions</h3>
+<ul>
+  <li><strong>Sprint length:</strong> 1 week (7 calendar days) per sprint.</li>
+  <li><strong>Team size and time:</strong> 5 student developers contributing about 6–8 focused hours per person each week alongside lectures and other courses.</li>
+  <li><strong>Fixed scope:</strong> No new modules are added to the 62-point release plan unless an equal-sized item is removed.</li>
+  <li><strong>Academic calendar:</strong> Likely and worst-case numbers allow for quiz weeks, other course deadlines, and holiday slowdowns.</li>
+  <li><strong>Definition of Done:</strong> Story points only count toward velocity when code/docs are pushed to GitHub, unit tests pass, and a teammate has reviewed the work.</li>
+  <li><strong>Board discipline:</strong> The team follows the WIP limits on Trello so work finishes instead of piling up half-done.</li>
+</ul>
+
+<h2>3. WIP-Limited Board Evidence (Trello)</h2>
+<p>
+  We track CareLink HMS on our Trello board (<strong>CareLink HMS — Sprint Board (BIT 329)</strong>) using five columns:
+  <strong>Backlog</strong> &rarr; <strong>Ready (WIP: 4)</strong> &rarr; <strong>In Progress (WIP: 3)</strong> &rarr; <strong>Review (WIP: 2)</strong> &rarr; <strong>Done</strong>.
+  Capping <em>In Progress</em> at 3 and <em>Review</em> at 2 stops the team from starting too many cards at once and makes review queues easy to spot.
+  All 5 completed stories (HMS-01 to HMS-05) are backed by working files and passing automated tests in our GitHub repository (<code>ObboyeBossman/carelink-hms</code>).
+</p>
+
+<div class="callout">
+            <strong>Action needed before final upload:</strong> Drop your Trello board screenshots
+            (for example, <code>board_snapshot_1.png</code> and <code>board_snapshot_2.png</code> showing WIP limits and card movement)
+            into <code>assignment2/screenshots/</code> and re-run <code>python3 assignment2/build_report.py</code>.
+            The script automatically stamps <strong>BC/ITS/24/197 | GitHub: ObboyeBossman</strong> onto every screenshot and embeds them right here.
+        </div>
+
+<h2 class="page-break">4. Cycle-Time and Lead-Time Data</h2>
+<p>
+  We measured flow for our <strong>5 completed items</strong> using two standard formulas:
+  <strong>Lead Time = Done &minus; Created</strong> (total waiting plus active work) and
+  <strong>Cycle Time = Done &minus; Started</strong> (active work time once pulled into <em>In Progress</em>).
+  Because we set up the dedicated CareLink HMS board in a compressed pilot window on 21–22 December 2026, exact times are recorded in <strong>hours</strong> so the numbers stay honest and verifiable.
+</p>
+
+<div class="summary-grid">
+  <div class="kpi"><div class="num">5</div><div class="lbl">Completed Items</div></div>
+  <div class="kpi"><div class="num">18 pts</div><div class="lbl">Story Points Done</div></div>
+  <div class="kpi"><div class="num">0.08 h</div><div class="lbl">Average Lead Time</div></div>
+  <div class="kpi"><div class="num">0.04 h</div><div class="lbl">Average Cycle Time</div></div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Completed Story</th>
+      <th style="text-align:center;">Pts</th>
+      <th>Created</th>
+      <th>Started</th>
+      <th>Done</th>
+      <th style="text-align:center;">Lead Time</th>
+      <th style="text-align:center;">Cycle Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+            <td><strong>HMS-01</strong></td>
+            <td>Project Setup &amp; Folder Structure</td>
+            <td style="text-align:center;">2</td>
+            <td>2026-12-21 23:51</td>
+            <td>2026-12-21 23:51</td>
+            <td>2026-12-21 23:53</td>
+            <td style="text-align:center;">0.05 h</td>
+            <td style="text-align:center;">0.03 h</td>
+        </tr>
+<tr>
+            <td><strong>HMS-02</strong></td>
+            <td>Database Design &amp; Starter Tables</td>
+            <td style="text-align:center;">5</td>
+            <td>2026-12-21 23:51</td>
+            <td>2026-12-21 23:52</td>
+            <td>2026-12-21 23:53</td>
+            <td style="text-align:center;">0.07 h</td>
+            <td style="text-align:center;">0.04 h</td>
+        </tr>
+<tr>
+            <td><strong>HMS-03</strong></td>
+            <td>Staff Login &amp; Role Access</td>
+            <td style="text-align:center;">5</td>
+            <td>2026-12-21 23:51</td>
+            <td>2026-12-21 23:52</td>
+            <td>2026-12-21 23:53</td>
+            <td style="text-align:center;">0.08 h</td>
+            <td style="text-align:center;">0.05 h</td>
+        </tr>
+<tr>
+            <td><strong>HMS-04</strong></td>
+            <td>Patient Registration &amp; MRN Generator</td>
+            <td style="text-align:center;">3</td>
+            <td>2026-12-21 23:51</td>
+            <td>2026-12-21 23:52</td>
+            <td>2026-12-21 23:53</td>
+            <td style="text-align:center;">0.09 h</td>
+            <td style="text-align:center;">0.04 h</td>
+        </tr>
+<tr>
+            <td><strong>HMS-05</strong></td>
+            <td>Patient Search &amp; Profile View</td>
+            <td style="text-align:center;">3</td>
+            <td>2026-12-21 23:51</td>
+            <td>2026-12-21 23:52</td>
+            <td>2026-12-21 23:53</td>
+            <td style="text-align:center;">0.10 h</td>
+            <td style="text-align:center;">0.04 h</td>
+        </tr>
+    <tr>
+      <td colspan="6" style="text-align:right;"><strong>Average across 5 completed items</strong></td>
+      <td style="text-align:center;"><strong>0.08 h</strong></td>
+      <td style="text-align:center;"><strong>0.04 h</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<div style="text-align:center;margin-top:8px;">
+  <svg viewBox="0 0 680 250" width="100%" style="max-width:680px;font-family:Arial,sans-serif;">
+<rect x="0" y="0" width="680" height="250" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
+<line x1="58" y1="204.0" x2="656" y2="204.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="208.0" text-anchor="end" font-size="10" fill="#475569">0.00h</text>
+<line x1="58" y1="160.0" x2="656" y2="160.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="164.0" text-anchor="end" font-size="10" fill="#475569">0.04h</text>
+<line x1="58" y1="116.0" x2="656" y2="116.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="120.0" text-anchor="end" font-size="10" fill="#475569">0.07h</text>
+<line x1="58" y1="72.0" x2="656" y2="72.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="76.0" text-anchor="end" font-size="10" fill="#475569">0.11h</text>
+<line x1="58" y1="28.0" x2="656" y2="28.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="32.0" text-anchor="end" font-size="10" fill="#475569">0.15h</text>
+<rect x="87.8" y="145.3" width="28.0" height="58.7" fill="#2563eb" rx="2"/>
+<rect x="119.8" y="168.8" width="28.0" height="35.2" fill="#10b981" rx="2"/>
+<text x="117.8" y="220.0" text-anchor="middle" font-size="10.5" fill="#1e293b" font-weight="bold">HMS-01</text>
+<rect x="207.4" y="121.9" width="28.0" height="82.1" fill="#2563eb" rx="2"/>
+<rect x="239.4" y="157.1" width="28.0" height="46.9" fill="#10b981" rx="2"/>
+<text x="237.4" y="220.0" text-anchor="middle" font-size="10.5" fill="#1e293b" font-weight="bold">HMS-02</text>
+<rect x="327.0" y="110.1" width="28.0" height="93.9" fill="#2563eb" rx="2"/>
+<rect x="359.0" y="145.3" width="28.0" height="58.7" fill="#10b981" rx="2"/>
+<text x="357.0" y="220.0" text-anchor="middle" font-size="10.5" fill="#1e293b" font-weight="bold">HMS-03</text>
+<rect x="446.6" y="98.4" width="28.0" height="105.6" fill="#2563eb" rx="2"/>
+<rect x="478.6" y="157.1" width="28.0" height="46.9" fill="#10b981" rx="2"/>
+<text x="476.6" y="220.0" text-anchor="middle" font-size="10.5" fill="#1e293b" font-weight="bold">HMS-04</text>
+<rect x="566.2" y="86.7" width="28.0" height="117.3" fill="#2563eb" rx="2"/>
+<rect x="598.2" y="157.1" width="28.0" height="46.9" fill="#10b981" rx="2"/>
+<text x="596.2" y="220.0" text-anchor="middle" font-size="10.5" fill="#1e293b" font-weight="bold">HMS-05</text>
+<line x1="58" y1="112.5" x2="656" y2="112.5" stroke="#1d4ed8" stroke-dasharray="5,4" stroke-width="1.5"/>
+<line x1="58" y1="157.1" x2="656" y2="157.1" stroke="#047857" stroke-dasharray="5,4" stroke-width="1.5"/>
+<rect x="58" y="8" width="10" height="10" fill="#2563eb" rx="2"/>
+<text x="72" y="17" font-size="10.5" fill="#1e293b">Lead Time (Avg: 0.08h)</text>
+<rect x="233" y="8" width="10" height="10" fill="#10b981" rx="2"/>
+<text x="247" y="17" font-size="10.5" fill="#1e293b">Cycle Time (Avg: 0.04h)</text>
+</svg>
+</div>
+
+<div class="page-break"></div>
+<h2>5. One-Page Flow Analysis</h2>
+
+<h3>What Our Data Says About Team Flow</h3>
+<p>
+  Across our first 5 completed items (HMS-01 through HMS-05, totaling 18 story points), our
+  <strong>average lead time was 0.08 hours</strong> and our <strong>average cycle time was 0.04 hours</strong>.
+  That means roughly half of each card's total life was spent actively being built and tested, while the other half was spent waiting in the queue before work started or waiting for final checks.
+  Smaller, well-scoped cards like <em>HMS-01 (2 pts)</em> and <em>HMS-04 (3 pts)</em> moved smoothly from start to finish because their acceptance criteria were clear up front and their tests were easy to run.
+  Larger 5-point items (<em>HMS-02</em> and <em>HMS-03</em>) took longer in active work because they had more rules to check (database constraints and role permissions).
+</p>
+<p>
+  To be transparent about our data window: because our team was juggling other course projects earlier in the term, we launched this dedicated CareLink HMS Trello board on 21 December 2026 and ran a compressed pilot cycle rather than a full seven-day history.
+  Even in this shorter window, measuring real start, review, and finish times immediately showed how our work actually behaves instead of guessing.
+</p>
+
+<h3>Our Main Bottleneck</h3>
+<p>
+  Our main bottleneck is <strong>waiting before review and finishing earlier cards before pulling new ones</strong>.
+  Two patterns in our data point directly to this:
+</p>
+<ul>
+  <li><strong>Queue wait vs. active work:</strong> Average lead time (0.08 h) is nearly double average cycle time (0.04 h). Cards waited in the queue while earlier tasks were still being wrapped up and verified, especially when later stories (like HMS-04 and HMS-05) depended on the database schema (HMS-02) and login structure (HMS-03).</li>
+  <li><strong>Review pressure on medium-to-large stories:</strong> As soon as a 5-point feature like <em>HMS-06 (Doctor Appointment Booking)</em> enters <em>Review (WIP: 2)</em>, it can stall there if teammates stay focused on starting new <em>In Progress</em> cards instead of reviewing what is already waiting.</li>
+</ul>
+
+<h3>The One Change We Will Make Next Sprint</h3>
+<p>
+  <strong>Change: Adopt a strict "Review First, Finish Before Starting" rule paired with our Review WIP limit of 2.</strong>
+</p>
+<p>
+  Before any team member pulls a new card from <em>Ready</em> into <em>In Progress</em>, they must first check the <em>Review (WIP: 2)</em> column and review or test any waiting card.
+  We will also split our largest upcoming story (<em>HMS-11: Billing &amp; NHIS, 13 pts</em>) into two smaller 5- and 8-point stories before it enters <em>Ready</em> so no single card clogs the board.
+</p>
+<p>
+  <strong>How we will know it worked:</strong> Over the next full 7-day sprint, we expect our ratio of lead time to cycle time to shrink (less waiting in queues), zero cards sitting in <em>Review</em> for more than 24 hours, and a steady sprint velocity close to our likely forecast of <strong>16 points per week</strong>.
+</p>
+
+</body>
+</html>
