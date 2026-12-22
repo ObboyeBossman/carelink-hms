@@ -1,6 +1,7 @@
-"""Automated unit tests for CareLink HMS core modules (HMS-03, HMS-04, HMS-05)."""
+"""Automated unit tests for CareLink HMS core modules (HMS-03 to HMS-06)."""
 
 import unittest
+from src.appointments import AppointmentService
 from src.auth import AuthService
 from src.patients import PatientRegistry
 
@@ -35,6 +36,16 @@ class TestCareLinkHMS(unittest.TestCase):
         self.assertEqual(len(reg.search("akosua")), 1)
         self.assertEqual(len(reg.search("020987")), 1)
         self.assertEqual(len(reg.search("nobody")), 0)
+
+    def test_appointment_booking_clash_and_checkin(self) -> None:
+        svc = AppointmentService()
+        appt = svc.book("CL-2026-0001", 1, "2026-12-23 09:00", "General checkup")
+        self.assertEqual(appt.status, "BOOKED")
+        with self.assertRaises(ValueError):
+            svc.book("CL-2026-0002", 1, "2026-12-23 09:00", "Follow-up")
+        checked = svc.check_in(appt.appointment_id)
+        self.assertEqual(checked.status, "CHECKED_IN")
+        self.assertEqual(len(svc.waiting_queue(1)), 1)
 
 
 if __name__ == "__main__":
